@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>777.Visual</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- AOS CSS (ANIMASI) -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+    <!-- FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+</head>
+
+<script>
+document.querySelectorAll('.btn').forEach(button => {
+    button.addEventListener('click', function(e) {
+
+        const ripple = document.createElement('span');
+        ripple.className = 'ripple';
+
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (e.clientX - rect.left - size/2) + 'px';
+        ripple.style.top = (e.clientY - rect.top - size/2) + 'px';
+
+        this.appendChild(ripple);
+
+        setTimeout(() => ripple.remove(), 600);
+    });
+});
+</script>
+
+<body>
+
+<!-- LOADER -->
+ <div id="progress"></div>
+ <div id="loader">777.Visual</div>
+
+<!-- NAVBAR -->
+<nav>
+    <h1>777.Visual</h1>
+    <div>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="overlay" data-aos="fade-down">
+        <h2>777.Visual</h2>
+        <p>Automotive Photography</p>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+    <h2 data-aos="fade-up">My Automotive Shots</h2>
+
+    <div class="grid">
+
+        <div class="card" data-aos="zoom-in">
+            <img src="assets/foto1.jpg">
+        </div>
+
+        <div class="card" data-aos="zoom-in" data-aos-delay="100">
+            <img src="assets/foto2.jpg">
+        </div>
+
+        <div class="card" data-aos="zoom-in" data-aos-delay="200">
+            <img src="assets/foto3.jpg">
+        </div>
+
+        <div class="card" data-aos="zoom-in" data-aos-delay="300">
+            <img src="assets/foto4.jpg">
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Social Media</h2>
+
+    <div class="contact-buttons">
+
+    <a class="btn ig" href="https://instagram.com/777.visual" target="_blank"
+   data-aos="fade-up" data-aos-delay="100">
+    <span>📸</span> Instagram
+    </a>
+
+    <a class="btn wa" href="https://wa.me/6281179804" target="_blank"
+   data-aos="fade-up" data-aos-delay="200">
+    <span>💬</span> WhatsApp
+    </a>
+
+    <a class="btn tiktok" href="https://tiktok.com/@777.visual" target="_blank"
+   data-aos="fade-up" data-aos-delay="300">
+    <span>🎵</span> TikTok
+    </a>
+
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 777.Visual</p>
+</footer>
+
+<div id="lightbox" class="lightbox">
+    <img id="lightbox-img">
+</div>
+
+</body>
+</html>
+
+<!-- SCRIPT AOS (WAJIB DI BAWAH) -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1000,
+    once: true
+  });
+</script>
+
+<!-- SCRIPT -->
+<script>
+
+/* LIGHTBOX */
+const images = document.querySelectorAll('.grid img');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+
+images.forEach(img => {
+    img.addEventListener('click', () => {
+        lightbox.style.display = 'flex';
+        lightboxImg.src = img.src;
+    });
+});
+
+lightbox.addEventListener('click', () => {
+    lightbox.style.display = 'none';
+});
+
+
+/* LOADER */
+window.addEventListener("load", () => {
+    document.getElementById("loader").style.display = "none";
+});
+
+
+/* PROGRESS BAR */
+window.onscroll = () => {
+    let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    let scrolled = (winScroll / height) * 100;
+    document.getElementById("progress").style.width = scrolled + "%";
+};
+
+</script>
+
+<!-- FADE IN SCRIPT -->
+<script>
+window.addEventListener("load", () => {
+    document.body.classList.add("loaded");
+});
+</script>
+
+</body>
+</html>
